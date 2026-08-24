@@ -1,0 +1,8 @@
+safety_supervisor:
+  ros__parameters:
+    enabled: true
+    stop_distance: 0.5
+    warning_distance: 1.0
+    scan_timeout: 0.5
+    # Radians centered on the robot's forward direction (60 degrees).
+    field_of_view: 1.0472
