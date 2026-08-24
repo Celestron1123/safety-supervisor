@@ -5,6 +5,7 @@
   <version>0.1.0</version>
   <description>A fail-safe ROS 2 velocity supervisor based on forward laser clearance.</description>
   <maintainer email="117758971+Celestron1123@users.noreply.github.com">Elijah Potter</maintainer>
+  <license>Apache-2.0</license>
 
   <buildtool_depend>ament_cmake</buildtool_depend>
 
