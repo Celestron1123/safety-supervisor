@@ -7,13 +7,17 @@ on:
 
 jobs:
   build-and-test:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
+    container: ubuntu:noble
     steps:
-      - uses: actions/checkout@v4
-      - uses: ros-tooling/setup-ros@v0.7
+      - name: Check out repository
+        uses: actions/checkout@v5
+      - name: Set up ROS 2 Jazzy
+        uses: ros-tooling/setup-ros@v0.7
         with:
           required-ros-distributions: jazzy
-      - uses: ros-tooling/action-ros-ci@v0.4
+      - name: Build and test
+        uses: ros-tooling/action-ros-ci@v0.4
         with:
           package-name: safety_supervisor
           target-ros2-distro: jazzy

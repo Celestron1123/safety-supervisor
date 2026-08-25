@@ -1,13 +1,26 @@
 #!/usr/bin/env python3
 # Copyright 2026 Elijah Potter
 #
-# This simple node publishes a synthetic LaserScan message and a 
-# Twist command message to demonstrate the safety supervisor's 
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+#
+# This simple node publishes a synthetic LaserScan message and a
+# Twist command message to demonstrate the safety supervisor's
 # behavior in response to different obstacle distances.
 
 import math
-import rclpy
+
 from geometry_msgs.msg import Twist
+import rclpy
 from rclpy.node import Node
 from rclpy.qos import qos_profile_sensor_data
 from sensor_msgs.msg import LaserScan
@@ -17,17 +30,17 @@ class ScanScenarioPublisher(Node):
     """Cycle a synthetic front obstacle through three safety zones."""
 
     def __init__(self):
-        super().__init__("scan_scenario_publisher")
+        super().__init__('scan_scenario_publisher')
         self._scan_publisher = self.create_publisher(
-            LaserScan, "scan", qos_profile_sensor_data
+            LaserScan, 'scan', qos_profile_sensor_data
         )
         self._command_publisher = self.create_publisher(
-            Twist, "cmd_vel_requested", 10
+            Twist, 'cmd_vel_requested', 10
         )
         self._scenarios = [
-            ("CLEAR", 2.0),
-            ("WARNING", 0.75),
-            ("STOPPED", 0.3),
+            ('CLEAR', 2.0),
+            ('WARNING', 0.75),
+            ('STOPPED', 0.3),
         ]
         self._scenario_index = 0
         self._ticks = 0
@@ -38,7 +51,7 @@ class ScanScenarioPublisher(Node):
 
         scan = LaserScan()
         scan.header.stamp = self.get_clock().now().to_msg()
-        scan.header.frame_id = "laser"
+        scan.header.frame_id = 'laser'
         scan.angle_min = -math.pi / 2.0
         scan.angle_max = math.pi / 2.0
         scan.angle_increment = math.pi / 180.0
@@ -60,7 +73,7 @@ class ScanScenarioPublisher(Node):
             self._scenario_index = (self._scenario_index + 1) % len(self._scenarios)
             next_name, next_distance = self._scenarios[self._scenario_index]
             self.get_logger().info(
-                f"Switching to {next_name}: obstacle at {next_distance:.2f} m"
+                f'Switching to {next_name}: obstacle at {next_distance:.2f} m'
             )
 
 
@@ -76,5 +89,5 @@ def main(args=None):
         rclpy.shutdown()
 
 
-if __name__ == "__main__":
+if __name__ == '__main__':
     main()
