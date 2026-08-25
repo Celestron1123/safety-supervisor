@@ -1,7 +1,8 @@
 // Copyright 2026 Elijah Potter
+// SPDX-License-Identifier: Apache-2.0
 //
-// Sits between a robot's command velocity topic and the 
-// robot's actual command velocity topic, filtering out 
+// Sits between a robot's command velocity topic and the
+// robot's actual command velocity topic, filtering out
 // unsafe commands based on laser scan data.
 
 #include "safety_supervisor/safety_supervisor.hpp"
@@ -78,7 +79,7 @@ void SafetySupervisor::command_callback(const geometry_msgs::msg::Twist::SharedP
 {
   // Lock mutex to ensure thread safety
   std::lock_guard<std::mutex> lock(mutex_);
-  // Determine the current safety state based on whether the supervisor is enabled and if the scan is fresh
+  // Determine safety state based on whether supervisor is enabled and scan freshness
   SafetyState state = SafetyState::DISABLED;
   if (enabled_) {
     state = scan_is_fresh(now()) ? safety_logic_.classify(latest_scan_) :

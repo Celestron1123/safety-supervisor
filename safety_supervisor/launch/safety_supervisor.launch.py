@@ -1,4 +1,5 @@
 # Copyright 2026 Elijah Potter
+# SPDX-License-Identifier: Apache-2.0
 
 """Launch the safety supervisor with its default parameter file."""
 

@@ -1,4 +1,5 @@
 // Copyright 2026 Elijah Potter
+// SPDX-License-Identifier: Apache-2.0
 
 #ifndef SAFETY_SUPERVISOR__SAFETY_LOGIC_HPP_
 #define SAFETY_SUPERVISOR__SAFETY_LOGIC_HPP_
